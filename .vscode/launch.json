@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run SecureFin", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "console": "integratedTerminal" },
+    { "name": "Create admin", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/create_admin.py", "console": "integratedTerminal" }
+  ]
+}
