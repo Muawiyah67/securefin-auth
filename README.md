@@ -89,3 +89,11 @@ signed-in session including a TOTP code, so cover them with the manual abuse-cas
 - Registration reveals when a username is taken (usability trade-off).
 - The password check blocks patterns but has no dictionary or breached-password list; production would also check new
   passwords against a breached-password service (e.g. Have I Been Pwned range API, k-anonymity).
+### macOS note
+Port 5000 is used by AirPlay Receiver on macOS. Set PORT=5001 in .env, or switch AirPlay Receiver off,
+and open https://127.0.0.1:5001.
+
+### Key storage and rotation
+APP_ENCRYPTION_KEY (encrypts TOTP secrets) and FLASK_SECRET_KEY (signs Flask cookies) are generated
+automatically on first run and kept only in .env, which is excluded from Git. To rotate them, delete .env
+and data/securefin.db and create the accounts again. Production would use a secret manager or KMS.
