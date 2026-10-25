@@ -1,0 +1,13 @@
+{% extends "auth_base.html" %}
+{% block title %}Two-factor verification - SecureFin{% endblock %}
+{% block content %}
+<h2>Two-factor verification</h2>
+<p class="sub">Open your authenticator app and enter the 6-digit code for SecureFin.</p>
+<form method="post" action="{{ url_for('web.mfa_verify') }}" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field"><input id="code" name="code" type="text" class="code-input" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" aria-label="6-digit code" data-code required autofocus></div>
+  {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+  <button class="btn btn-primary" type="submit">Verify</button>
+</form>
+<form method="post" action="{{ url_for('web.logout') }}" class="alt"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost" type="submit">Back to sign in</button></form>
+{% endblock %}

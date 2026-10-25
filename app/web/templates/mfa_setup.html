@@ -1,0 +1,17 @@
+{% extends "auth_base.html" %}
+{% block title %}Set up two-factor - SecureFin{% endblock %}
+{% block content %}
+<h2>Set up two-factor authentication</h2>
+<p class="sub">Scan this QR code with Google Authenticator, Authy or Microsoft Authenticator.</p>
+<div class="qr-box"><img src="{{ qr }}" alt="QR code for your authenticator app" width="170" height="170"></div>
+<p class="muted center manual">Can't scan? Enter this key manually:</p>
+<p class="secret">{{ secret }}</p>
+<form method="post" action="{{ url_for('web.mfa_setup') }}" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field"><label for="code">ENTER THE 6-DIGIT CODE IT SHOWS</label>
+    <input id="code" name="code" type="text" class="code-input" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" data-code required autofocus></div>
+  {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+  <button class="btn btn-primary" type="submit">Verify and continue</button>
+</form>
+<form method="post" action="{{ url_for('web.logout') }}" class="alt"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost" type="submit">Cancel</button></form>
+{% endblock %}

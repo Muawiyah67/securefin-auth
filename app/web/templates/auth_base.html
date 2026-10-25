@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="auth">
+  <aside class="brand">
+    <div>
+      <div class="logo">S</div>
+      <h1>SecureFin</h1>
+      <p class="tagline">Secure access to your account.</p>
+      <ul class="features">
+        <li>Argon2id password hashing</li>
+        <li>Two-factor authentication (TOTP)</li>
+        <li>Time-limited, server-side sessions</li>
+        <li>Account lockout against brute force</li>
+        <li>Tamper-evident audit trail</li>
+      </ul>
+    </div>
+  </aside>
+  <section class="auth-main">
+    <div class="auth-card">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<div class="alert {{ category }}" role="status">{{ message }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </section>
+</main>
+{% endblock %}

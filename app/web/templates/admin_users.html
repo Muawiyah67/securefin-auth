@@ -1,0 +1,24 @@
+{% extends "app_base.html" %}
+{% block title %}Users - SecureFin{% endblock %}
+{% block heading %}Users{% endblock %}
+{% block subheading %}Manage accounts and unlock users who were locked out.{% endblock %}
+{% block content %}
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>USER</th><th>EMAIL</th><th>ROLE</th><th>2FA</th><th>STATUS</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td><strong>{{ u.username }}</strong></td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+        <td>{{ 'Yes' if u.totp_enabled else '-' }}</td>
+        <td><span class="badge {{ 'danger' if u.locked }}">{{ 'Locked' if u.locked else 'Active' }}</span></td>
+        <td>{% if u.locked or u.failed_attempts %}
+          <form class="inline-form" method="post" action="{{ url_for('web.admin_unlock', user_id=u.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-small" type="submit">Unlock</button></form>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

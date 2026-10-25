@@ -1,0 +1,17 @@
+{% extends "auth_base.html" %}
+{% block title %}Sign in - SecureFin{% endblock %}
+{% block content %}
+<h2>Welcome back</h2>
+<p class="sub">Sign in to continue to your account.</p>
+<form method="post" action="{{ url_for('web.login') }}" autocomplete="on">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field"><label for="username">USERNAME</label>
+    <input id="username" name="username" type="text" maxlength="64" autocomplete="username" placeholder="Enter your username" required autofocus></div>
+  <div class="field"><label for="password">PASSWORD</label>
+    <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" placeholder="Enter your password" data-pw required></div>
+  <label class="check"><input type="checkbox" data-toggle-password> Show password</label>
+  {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+  <button class="btn btn-primary" type="submit">Sign in</button>
+</form>
+<p class="alt">New here? <a href="{{ url_for('web.register') }}">Create an account</a></p>
+{% endblock %}

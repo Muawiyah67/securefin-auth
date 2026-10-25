@@ -1,0 +1,30 @@
+{% extends "app_base.html" %}
+{% block title %}Overview - SecureFin{% endblock %}
+{% block heading %}Welcome back, {{ ov.username }}{% endblock %}
+{% block subheading %}Here is a summary of your account security.{% endblock %}
+{% block content %}
+<div class="cards">
+  <div class="card"><h3>Account</h3>
+    <div class="kv"><span>Username</span><span>{{ ov.username }}</span></div>
+    <div class="kv"><span>Role</span><span>{{ ov.role|title }}</span></div>
+    <div class="kv"><span>Email</span><span>{{ ov.email }}</span></div></div>
+  <div class="card"><h3>Session</h3>
+    <div class="kv"><span>Started</span><span>{{ ov.session_started[11:16] }} UTC</span></div>
+    <div class="kv"><span>Idle timeout</span><span>{{ ov.idle_minutes }} min</span></div>
+    <div class="kv"><span>Max length</span><span>{{ ov.absolute_expiry.strftime('%H:%M') }} UTC</span></div></div>
+  <div class="card"><h3>Security</h3>
+    <div class="kv"><span>Two-factor</span><span>{{ 'Enabled' if ov.mfa_enabled else 'Off' }}</span></div>
+    <div class="kv"><span>Password hash</span><span>Argon2id</span></div>
+    <div class="kv"><span>Connection</span><span>TLS (HTTPS)</span></div></div>
+</div>
+<div class="card status">
+  <h2>Security status</h2>
+  <ul>
+    <li>Your password is stored as a salted Argon2id hash. It can never be read back.</li>
+    <li>Two-factor authentication protects your sign-in.</li>
+    <li>You are signed out automatically after {{ ov.idle_minutes }} minutes of inactivity.</li>
+    <li>Sign-ins and important actions are recorded in a tamper-evident audit log.</li>
+  </ul>
+  <p class="note">Personal information and transactions are separate modules and are out of scope for this prototype.</p>
+</div>
+{% endblock %}

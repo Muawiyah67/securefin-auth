@@ -1,0 +1,24 @@
+{% extends "app_base.html" %}
+{% block title %}Audit log - SecureFin{% endblock %}
+{% block heading %}Audit log{% endblock %}
+{% block subheading %}Every sign-in and sensitive action is recorded in a hash-chained log.{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <a class="btn btn-ghost" href="{{ url_for('web.admin_audit') }}">Refresh</a>
+  <a class="btn btn-ghost" href="{{ url_for('web.admin_audit', verify=1) }}">Verify integrity</a>
+  {% if integrity %}
+    {% if integrity[0] %}<span class="integrity ok">&#10003; Log intact - no tampering detected</span>
+    {% else %}<span class="integrity bad">&#10007; Tampering detected at entry #{{ integrity[1] }}</span>{% endif %}
+  {% endif %}
+</div>
+<div class="card table-wrap">
+  <table class="mono">
+    <thead><tr><th>TIME (UTC)</th><th>EVENT</th><th>USER</th><th>DETAIL</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.ts[:19]|replace('T', ' ') }}</td><td>{{ r.event }}</td><td>{{ r.username or '-' }}</td><td class="detail">{{ r.detail or '' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
