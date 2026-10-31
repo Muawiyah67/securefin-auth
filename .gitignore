@@ -7,3 +7,4 @@ certs/
 .pytest_cache/
 .DS_Store
 *.db-journal
+.env *
