@@ -17,28 +17,33 @@ import urllib.parse
 import urllib.request
 from datetime import datetime
 
-port = sys.argv[1] if len(sys.argv) > 1 else "5000"
-base = f"https://127.0.0.1:{port}"
+def main() -> None:
+    port = sys.argv[1] if len(sys.argv) > 1 else "5000"
+    base = f"https://127.0.0.1:{port}"
 
-ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE          # the prototype uses a self-signed certificate
-opener = urllib.request.build_opener(
-    urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
-    urllib.request.HTTPSHandler(context=ctx),
-)
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE          # the prototype uses a self-signed certificate
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
+        urllib.request.HTTPSHandler(context=ctx),
+    )
 
-html = opener.open(base + "/login").read().decode()
-token = re.search(r'name="csrf_token" value="([^"]+)"', html).group(1)
-body = urllib.parse.urlencode(
-    {"csrf_token": token, "username": "nobody", "password": "wrong-password-1"}
-).encode()
+    html = opener.open(base + "/login").read().decode()
+    token = re.search(r'name="csrf_token" value="([^"]+)"', html).group(1)
+    body = urllib.parse.urlencode(
+        {"csrf_token": token, "username": "nobody", "password": "wrong-password-1"}
+    ).encode()
 
-print(f"TC-08 flood test against {base}  ({datetime.now():%Y-%m-%d %H:%M:%S})")
-for i in range(1, 13):
-    request = urllib.request.Request(base + "/login", data=body, headers={"Referer": base + "/login"})
-    try:
-        status = opener.open(request).status
-    except urllib.error.HTTPError as err:
-        status = err.code
-    print(f"attempt {i:>2} -> HTTP {status}")
+    print(f"TC-08 flood test against {base}  ({datetime.now():%Y-%m-%d %H:%M:%S})")
+    for i in range(1, 13):
+        request = urllib.request.Request(base + "/login", data=body, headers={"Referer": base + "/login"})
+        try:
+            status = opener.open(request).status
+        except urllib.error.HTTPError as err:
+            status = err.code
+        print(f"attempt {i:>2} -> HTTP {status}")
+
+
+if __name__ == "__main__":
+    main()
